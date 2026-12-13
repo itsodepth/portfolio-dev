@@ -78,10 +78,10 @@ export default function App() {
 
     const triggerCooldown = () => {
         isScrolling.current = true;
-        // Animasi diset durasi 1000ms, jadi kita kunci scroll selama itu juga
+        // Animasi diset durasi 700ms, jadi kita kunci scroll selama itu juga
         setTimeout(() => {
             isScrolling.current = false;
-        }, 1000);
+        }, 700);
     };
 
     return (
@@ -90,7 +90,7 @@ export default function App() {
             <Navbar setActiveSection={setActiveSection} />
 
             {/* Container Slide yang Bergerak */}
-            <div className="h-full w-full transition-transform duration-1000 ease-[cubic-bezier(0.65,0,0.35,1)]" style={{ transform: `translateY(-${activeSection * 100}vh)` }}>
+            <div className="h-full w-full will-change-transform transition-transform duration-700 ease-[cubic-bezier(0.65,0,0.35,1)]" style={{ transform: `translate3d(0, -${activeSection * 100}vh, 0)` }}>
                 <Hero />
                 <Experience />
                 <Projects />
